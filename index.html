@@ -7,10 +7,10 @@
   <meta name="description" content="Echo Sight is an AI app for Dash Echo smart glasses that describes your surroundings, reads text and shows you the beauty of the world, out loud.">
   <meta name="theme-color" content="#0B1D3A">
 
-  <!-- Inter from Google Fonts -->
+  <!-- Fonts: Inter for interface text, Fraunces (serif) for everything Echo "says" -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -21,52 +21,67 @@
   <header class="site-header">
     <nav class="nav" aria-label="Main">
       <a class="brand" href="#top" aria-label="Echo Sight home">
-        <span class="brand-mark" aria-hidden="true">◉</span> Echo Sight
+        <span class="wave wave-brand" data-bars="5" aria-hidden="true"></span> Echo Sight
       </a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- ================= HERO (first screen) ================= -->
+    <!-- ================= HERO (first screen) =================
+         Each slide = a photo + the line Echo would say about it.
+         .wave elements are filled with bars by script.js. -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-inner">
 
-        <!-- Carousel: behaviour is added in script.js -->
         <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Scenes Echo Sight can describe">
           <div class="carousel-viewport">
             <ul class="carousel-track" id="carousel-track">
               <li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 6">
                 <img src="images/slide1.jpg" alt="A young Indian woman with a white cane and smart glasses smiles as she walks along a tree-lined Bengaluru street in golden evening light." loading="eager">
+                <p class="slide-caption"><span class="speaker"><span class="wave" aria-hidden="true"></span>Echo</span> "Golden light on the street. A tea stall is just ahead on your right."</p>
               </li>
               <li class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6">
                 <img src="images/slide2.jpg" alt="An orange sunset sky glowing behind tall trees, with yellow flowers lining a park path." loading="lazy">
+                <p class="slide-caption"><span class="speaker"><span class="wave" aria-hidden="true"></span>Echo</span> "The sky is turning orange behind the trees, and there are yellow flowers along the path."</p>
               </li>
               <li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6">
                 <img src="images/slide3.jpg" alt="A red city bus marked 335E pulling up at a busy bus stop next to a zebra crossing." loading="lazy">
+                <p class="slide-caption"><span class="speaker"><span class="wave" aria-hidden="true"></span>Echo</span> "Bus 335E is arriving. The zebra crossing is ahead to your left."</p>
               </li>
               <li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6">
                 <img src="images/slide4.jpg" alt="Close-up of a hand holding a 500 rupee note, with smart glasses visible at the edge of the frame." loading="lazy">
+                <p class="slide-caption"><span class="speaker"><span class="wave" aria-hidden="true"></span>Echo</span> "This is a 500 rupee note."</p>
               </li>
               <li class="slide" role="group" aria-roledescription="slide" aria-label="5 of 6">
                 <img src="images/slide5.jpg" alt="A woman wearing smart glasses holds a printed café menu at a cosy table with a cup of filter coffee." loading="lazy">
+                <p class="slide-caption"><span class="speaker"><span class="wave" aria-hidden="true"></span>Echo</span> "Masala dosa, 90 rupees. Filter coffee, 40 rupees."</p>
               </li>
               <li class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6">
                 <img src="images/slide6.jpg" alt="Close-up of sleek dark Dash Echo smart glasses with a small camera on the frame, resting on a wooden table." loading="lazy">
+                <p class="slide-caption"><span class="speaker"><span class="wave" aria-hidden="true"></span>Echo</span> "Hi Riya. Just say Hey Echo whenever you want to know."</p>
               </li>
             </ul>
           </div>
 
-          <button class="carousel-btn prev" id="carousel-prev" type="button" aria-label="Previous slide">‹</button>
-          <button class="carousel-btn next" id="carousel-next" type="button" aria-label="Next slide">›</button>
-
-          <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Choose slide"></div>
+          <!-- Controls row: dots on the left, arrows on the right -->
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Choose slide"></div>
+            <div class="carousel-arrows">
+              <button class="carousel-btn" id="carousel-prev" type="button" aria-label="Previous slide">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <button class="carousel-btn" id="carousel-next" type="button" aria-label="Next slide">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
 
           <!-- Announces the current slide to screen readers -->
           <p class="sr-only" id="carousel-status" aria-live="polite" aria-atomic="true"></p>
         </div>
 
         <div class="hero-copy">
-          <h1 id="hero-title">See the world through sound</h1>
+          <h1 id="hero-title">See the world <em>through sound</em></h1>
           <p class="hero-sub">AI glasses that describe your surroundings, read the world, and show you its beauty, out loud.</p>
           <p class="price">
             <span class="price-now">₹14,999</span>
@@ -120,36 +135,52 @@
     </section>
 
     <!-- ================= 3. THE THREE MODES ================= -->
-    <section class="section" id="modes" aria-labelledby="modes-title">
+    <!-- Presented as a conversation transcript, not cards -->
+    <section class="section section-dark modes-section" id="modes" aria-labelledby="modes-title">
       <div class="container">
         <p class="eyebrow">Three modes, one voice</p>
-        <h2 id="modes-title">Just ask. Echo switches modes for you.</h2>
-        <div class="modes">
-          <article class="card mode reveal">
-            <div class="mode-icon" aria-hidden="true">🌅</div>
-            <h3>Beauty Mode</h3>
-            <p class="mode-desc">Scenery, colours, light and mood.</p>
-            <p class="bubble bubble-user"><span class="sr-only">You say: </span>"Hey Echo, what does it look like?"</p>
-            <p class="bubble bubble-echo"><span class="sr-only">Echo replies: </span><span class="reply">The sky is turning orange behind the trees, and there are yellow flowers along the path.</span></p>
-            <button class="btn btn-ghost js-hear" type="button" aria-label="Hear Beauty Mode example">▶ Hear it</button>
-          </article>
-          <article class="card mode reveal">
-            <div class="mode-icon" aria-hidden="true">🧭</div>
-            <h3>Guide Mode</h3>
-            <p class="mode-desc">Landmarks, shop signs, bus numbers and crossings.</p>
-            <p class="bubble bubble-user"><span class="sr-only">You say: </span>"Hey Echo, where am I?"</p>
-            <p class="bubble bubble-echo"><span class="sr-only">Echo replies: </span><span class="reply">Bus 335E is arriving. The zebra crossing is ahead to your left.</span></p>
-            <button class="btn btn-ghost js-hear" type="button" aria-label="Hear Guide Mode example">▶ Hear it</button>
-          </article>
-          <article class="card mode reveal">
-            <div class="mode-icon" aria-hidden="true">📖</div>
-            <h3>Read Mode</h3>
-            <p class="mode-desc">Menus, medicine labels and currency notes.</p>
-            <p class="bubble bubble-user"><span class="sr-only">You say: </span>"Hey Echo, read this."</p>
-            <p class="bubble bubble-echo"><span class="sr-only">Echo replies: </span><span class="reply">This is a 500 rupee note.</span></p>
-            <button class="btn btn-ghost js-hear" type="button" aria-label="Hear Read Mode example">▶ Hear it</button>
-          </article>
-        </div>
+        <h2 id="modes-title">Just ask. Echo <em>switches modes</em> for you.</h2>
+        <ol class="transcript">
+          <li class="turn reveal">
+            <div class="turn-meta">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 4v3M4.9 9.9l2.1 2.1M19.1 9.9L17 12M2 22h20"/></svg>
+              <h3>Beauty Mode</h3>
+              <p>Scenery, colours, light and mood.</p>
+            </div>
+            <p class="said said-user"><span class="speaker">Riya</span> "Hey Echo, what does it look like?"</p>
+            <p class="said said-echo"><span class="speaker"><span class="wave" aria-hidden="true"></span>Echo</span> <span class="reply">The sky is turning orange behind the trees, and there are yellow flowers along the path.</span></p>
+            <button class="hear js-hear" type="button" aria-label="Hear Beauty Mode example">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg>
+              <span class="hear-label">Hear it</span>
+            </button>
+          </li>
+          <li class="turn reveal">
+            <div class="turn-meta">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+              <h3>Guide Mode</h3>
+              <p>Landmarks, shop signs, bus numbers and crossings.</p>
+            </div>
+            <p class="said said-user"><span class="speaker">Riya</span> "Hey Echo, where am I?"</p>
+            <p class="said said-echo"><span class="speaker"><span class="wave" aria-hidden="true"></span>Echo</span> <span class="reply">Bus 335E is arriving. The zebra crossing is ahead to your left.</span></p>
+            <button class="hear js-hear" type="button" aria-label="Hear Guide Mode example">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg>
+              <span class="hear-label">Hear it</span>
+            </button>
+          </li>
+          <li class="turn reveal">
+            <div class="turn-meta">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h10l6 6v8H4z"/><path d="M14 5v6h6M8 13h8M8 16h6"/></svg>
+              <h3>Read Mode</h3>
+              <p>Menus, medicine labels and currency notes.</p>
+            </div>
+            <p class="said said-user"><span class="speaker">Riya</span> "Hey Echo, read this."</p>
+            <p class="said said-echo"><span class="speaker"><span class="wave" aria-hidden="true"></span>Echo</span> <span class="reply">This is a 500 rupee note.</span></p>
+            <button class="hear js-hear" type="button" aria-label="Hear Read Mode example">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg>
+              <span class="hear-label">Hear it</span>
+            </button>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -264,7 +295,7 @@
 
   <!-- Floating "Listen to this page" button (shown by script.js if speech is supported) -->
   <button class="listen-btn" id="listen-btn" type="button" aria-pressed="false" hidden>
-    <span aria-hidden="true">🔊</span> <span class="listen-label">Listen to this page</span>
+    <span class="wave" data-bars="5" aria-hidden="true"></span> <span class="listen-label">Listen to this page</span>
   </button>
 
   <!-- Sticky Buy Now bar, always visible at the bottom -->

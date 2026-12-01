@@ -12,6 +12,21 @@
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  /* ---------- 0. Sound-wave bars ----------
+     Fill every <span class="wave"> with bars of varied heights.
+     data-bars sets the count (default 7). CSS animates them. */
+  document.querySelectorAll(".wave").forEach(function (wave) {
+    var n = parseInt(wave.dataset.bars, 10) || 7;
+    for (var i = 0; i < n; i++) {
+      var bar = document.createElement("i");
+      // Taller in the middle, with a little variation
+      var h = 35 + Math.round(65 * Math.sin(Math.PI * (i + 0.5) / n)) - (i % 2) * 15;
+      bar.style.setProperty("--h", h + "%");
+      bar.style.setProperty("--d", (-(i * 0.13)).toFixed(2) + "s");
+      wave.appendChild(bar);
+    }
+  });
+
   /* ---------- 1. Missing image fallback ----------
      Hide a broken <img> so the slide's gradient placeholder shows. */
   document.querySelectorAll(".slide img").forEach(function (img) {
@@ -53,11 +68,14 @@
       slides.forEach(function (s, idx) {
         var active = idx === current;
         s.setAttribute("aria-hidden", active ? "false" : "true");
+        s.classList.toggle("is-active", active); // its caption wave "speaks"
         dots[idx].setAttribute("aria-current", active ? "true" : "false");
       });
       if (announce) {
         var img = slides[current].querySelector("img");
-        status.textContent = "Slide " + (current + 1) + " of " + slides.length + ": " + (img ? img.alt : "");
+        var cap = slides[current].querySelector(".slide-caption");
+        status.textContent = "Slide " + (current + 1) + " of " + slides.length + ": " +
+          (img ? img.alt : "") + " " + (cap ? cap.textContent.replace(/\s+/g, " ").trim() : "");
       }
     }
 
@@ -213,13 +231,21 @@
 
   function resetHearBtn() {
     if (!activeHearBtn) return;
-    activeHearBtn.textContent = "▶ Hear it";
-    activeHearBtn.setAttribute("aria-label", activeHearBtn.dataset.label);
+    setHearState(activeHearBtn, false);
     activeHearBtn = null;
+  }
+
+  // Toggle a "Hear it" button and its transcript turn (which moves the wave)
+  function setHearState(btn, on) {
+    btn.querySelector(".hear-label").textContent = on ? "Stop" : "Hear it";
+    btn.setAttribute("aria-label", on ? "Stop " + btn.dataset.label.replace(/^Hear /, "") : btn.dataset.label);
+    btn.classList.toggle("is-speaking", on);
+    btn.closest(".turn").classList.toggle("is-speaking", on);
   }
 
   function setListening(on) {
     if (!listenBtn) return;
+    listenBtn.classList.toggle("is-speaking", on);
     listenBtn.setAttribute("aria-pressed", on ? "true" : "false");
     listenBtn.querySelector(".listen-label").textContent = on ? "Stop" : "Listen to this page";
   }
@@ -245,16 +271,15 @@
     // Voices load asynchronously in Chrome; warm the list up
     synth.getVoices();
 
-    // "▶ Hear it" on each mode card: toggles to "■ Stop"
+    // "Hear it" on each transcript turn: toggles to "Stop" and moves the wave
     hearBtns.forEach(function (btn) {
       btn.dataset.label = btn.getAttribute("aria-label");
       btn.addEventListener("click", function () {
         if (activeHearBtn === btn) { stopSpeaking(); return; }
-        var reply = btn.closest(".mode").querySelector(".reply").textContent;
+        var reply = btn.closest(".turn").querySelector(".reply").textContent;
         speakChunks([reply], resetHearBtn);
         activeHearBtn = btn;
-        btn.textContent = "■ Stop";
-        btn.setAttribute("aria-label", "Stop " + btn.dataset.label.replace(/^Hear /, ""));
+        setHearState(btn, true);
       });
     });
 
