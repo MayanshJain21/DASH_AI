@@ -304,3 +304,37 @@ body.modal-open { overflow: hidden; }
 .site-footer p { margin: 0 0 4px; }
 .site-footer strong { color: var(--on-navy); }
 .footer-note { font-size: .9375rem; }
+
+/* =========================================================
+   Phase 4: speech button, accordion, scroll fade-in, motion
+   ========================================================= */
+
+/* Floating "Listen to this page" button, sits above the Buy bar */
+.listen-btn {
+  position: fixed; right: 16px; bottom: calc(var(--buy-bar-h) + 16px); z-index: 49;
+  min-height: 52px; padding: 12px 20px; border-radius: 999px;
+  border: 2px solid var(--amber); background: var(--white); color: var(--navy);
+  font: inherit; font-weight: 700; cursor: pointer; box-shadow: var(--shadow);
+  display: inline-flex; align-items: center; gap: .4em;
+}
+.listen-btn[hidden] { display: none; }
+.listen-btn[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+
+/* FAQ: collapsed answers (JS sets [hidden]) */
+.faq-a[hidden] { display: none; }
+
+/* Fade-in on scroll: only hides content when JS is running
+   (html.js) and motion is allowed, so nothing is ever lost. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+/* Reduced motion: switch off all animation and smooth scrolling */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

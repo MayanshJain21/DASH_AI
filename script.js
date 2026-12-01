@@ -3,7 +3,9 @@
    1. Image fallback
    2. Carousel (swipe, dots, arrows, keyboard, auto-advance)
    3. Buy Now modal
-   (Speech features, FAQ and scroll effects come in Phase 4.)
+   4. Speech: "Hear it" buttons + "Listen to this page"
+   5. FAQ accordion
+   6. Fade-in on scroll
    ========================================================= */
 (function () {
   "use strict";
@@ -165,4 +167,140 @@
     successView.hidden = false;
     document.getElementById("modal-success-title").focus();
   });
+
+  /* ---------- 4. Speech (Web Speech API) ----------
+     Powers the "▶ Hear it" buttons and "Listen to this page".
+     Only one thing speaks at a time. */
+  var synth = window.speechSynthesis;
+  var hasSpeech = !!(synth && window.SpeechSynthesisUtterance);
+  var listenBtn = document.getElementById("listen-btn");
+  var hearBtns = Array.prototype.slice.call(document.querySelectorAll(".js-hear"));
+  var activeHearBtn = null;
+  var speakToken = 0; // invalidates callbacks from cancelled speech
+
+  // Pick an Indian English voice if the device has one
+  function pickVoice() {
+    var voices = synth.getVoices();
+    return voices.find(function (v) { return v.lang === "en-IN"; }) ||
+           voices.find(function (v) { return /^en/i.test(v.lang); }) || null;
+  }
+
+  /* Speak a list of text chunks in order. Long text is queued as
+     several short utterances because some browsers cut off long ones. */
+  function speakChunks(chunks, onDone) {
+    stopSpeaking();
+    var token = ++speakToken;
+    var voice = pickVoice();
+    chunks.forEach(function (text, i) {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-IN";
+      if (voice) u.voice = voice;
+      u.rate = 1;
+      if (i === chunks.length - 1) {
+        u.onend = u.onerror = function () { if (token === speakToken) onDone(); };
+      }
+      synth.speak(u);
+    });
+  }
+
+  // Stop all speech and reset every button
+  function stopSpeaking() {
+    speakToken++;
+    synth.cancel();
+    resetHearBtn();
+    setListening(false);
+  }
+
+  function resetHearBtn() {
+    if (!activeHearBtn) return;
+    activeHearBtn.textContent = "▶ Hear it";
+    activeHearBtn.setAttribute("aria-label", activeHearBtn.dataset.label);
+    activeHearBtn = null;
+  }
+
+  function setListening(on) {
+    if (!listenBtn) return;
+    listenBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    listenBtn.querySelector(".listen-label").textContent = on ? "Stop" : "Listen to this page";
+  }
+
+  /* Gather readable text from <main>: headings, paragraphs, list
+     items and quotes, skipping hidden helper text and the carousel
+     (its alt texts would be read out of context). */
+  function getPageChunks() {
+    var main = document.getElementById("main");
+    var nodes = main.querySelectorAll("h1, h2, h3, p, li, figcaption");
+    var chunks = [];
+    nodes.forEach(function (el) {
+      if (el.closest(".carousel, .sr-only")) return;
+      // Skip list items that only wrap paragraphs (avoid reading twice)
+      if (el.tagName === "LI" && el.querySelector("p, h3")) return;
+      var text = el.innerText.replace(/\s+/g, " ").trim();
+      if (text) chunks.push(text);
+    });
+    return chunks;
+  }
+
+  if (hasSpeech) {
+    // Voices load asynchronously in Chrome; warm the list up
+    synth.getVoices();
+
+    // "▶ Hear it" on each mode card: toggles to "■ Stop"
+    hearBtns.forEach(function (btn) {
+      btn.dataset.label = btn.getAttribute("aria-label");
+      btn.addEventListener("click", function () {
+        if (activeHearBtn === btn) { stopSpeaking(); return; }
+        var reply = btn.closest(".mode").querySelector(".reply").textContent;
+        speakChunks([reply], resetHearBtn);
+        activeHearBtn = btn;
+        btn.textContent = "■ Stop";
+        btn.setAttribute("aria-label", "Stop " + btn.dataset.label.replace(/^Hear /, ""));
+      });
+    });
+
+    // Floating "Listen to this page" button: toggles to "Stop"
+    listenBtn.hidden = false;
+    listenBtn.addEventListener("click", function () {
+      if (listenBtn.getAttribute("aria-pressed") === "true") { stopSpeaking(); return; }
+      speakChunks(getPageChunks(), function () { setListening(false); });
+      setListening(true);
+    });
+
+    // Don't keep talking after the page is left
+    window.addEventListener("pagehide", function () { synth.cancel(); });
+  } else {
+    // No speech support: hide the buttons rather than show dead controls
+    hearBtns.forEach(function (btn) { btn.hidden = true; });
+  }
+
+  /* ---------- 5. FAQ accordion ----------
+     Answers are visible in the HTML (works without JS); here we
+     collapse them and wire up the toggle buttons. */
+  document.querySelectorAll(".faq-q").forEach(function (btn) {
+    var panel = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.setAttribute("aria-expanded", "false");
+    panel.hidden = true;
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      panel.hidden = open;
+    });
+  });
+
+  /* ---------- 6. Fade-in on scroll ----------
+     CSS only hides .reveal elements when <html> has .js and motion is
+     allowed, so content is never lost if this fails. */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    document.documentElement.classList.add("js");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
 })();
