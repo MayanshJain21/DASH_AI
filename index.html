@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Echo Sight: See the world through sound | Dash Echo</title>
+  <meta name="description" content="Echo Sight is an AI app for Dash Echo smart glasses that describes your surroundings, reads text and shows you the beauty of the world, out loud.">
+  <meta name="theme-color" content="#0B1D3A">
+
+  <!-- Inter from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Skip link: lets keyboard and screen-reader users jump past the header -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Echo Sight home">
+        <span class="brand-mark" aria-hidden="true">◉</span> Echo Sight
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO (first screen) ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-inner">
+
+        <!-- Carousel: behaviour is added in script.js -->
+        <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Scenes Echo Sight can describe">
+          <div class="carousel-viewport">
+            <ul class="carousel-track" id="carousel-track">
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 6">
+                <img src="images/slide1.jpg" alt="A young Indian woman with a white cane and smart glasses smiles as she walks along a tree-lined Bengaluru street in golden evening light." loading="eager">
+              </li>
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6">
+                <img src="images/slide2.jpg" alt="An orange sunset sky glowing behind tall trees, with yellow flowers lining a park path." loading="lazy">
+              </li>
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6">
+                <img src="images/slide3.jpg" alt="A red city bus marked 335E pulling up at a busy bus stop next to a zebra crossing." loading="lazy">
+              </li>
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6">
+                <img src="images/slide4.jpg" alt="Close-up of a hand holding a 500 rupee note, with smart glasses visible at the edge of the frame." loading="lazy">
+              </li>
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="5 of 6">
+                <img src="images/slide5.jpg" alt="A woman wearing smart glasses holds a printed café menu at a cosy table with a cup of filter coffee." loading="lazy">
+              </li>
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6">
+                <img src="images/slide6.jpg" alt="Close-up of sleek dark Dash Echo smart glasses with a small camera on the frame, resting on a wooden table." loading="lazy">
+              </li>
+            </ul>
+          </div>
+
+          <button class="carousel-btn prev" id="carousel-prev" type="button" aria-label="Previous slide">‹</button>
+          <button class="carousel-btn next" id="carousel-next" type="button" aria-label="Next slide">›</button>
+
+          <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Choose slide"></div>
+
+          <!-- Announces the current slide to screen readers -->
+          <p class="sr-only" id="carousel-status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+
+        <div class="hero-copy">
+          <h1 id="hero-title">See the world through sound</h1>
+          <p class="hero-sub">AI glasses that describe your surroundings, read the world, and show you its beauty, out loud.</p>
+          <p class="price">
+            <span class="price-now">₹14,999</span>
+            <s class="price-was"><span class="sr-only">Original price </span>₹19,999</s>
+            <span class="price-tag">Early access</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below-the-fold sections are added in Phase 3 -->
+  </main>
+
+  <!-- Sticky Buy Now bar, always visible at the bottom -->
+  <div class="buy-bar">
+    <button class="btn btn-primary btn-buy js-buy" type="button">Buy Now · ₹14,999</button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
