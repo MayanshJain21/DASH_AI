@@ -92,45 +92,60 @@
       </div>
     </section>
 
-    <!-- ================= 1. THE PROBLEM ================= -->
-    <!-- TODO: replace every [XX] placeholder with a real, sourced figure -->
+    <!-- ================= 1. THE PROBLEM =================
+         Big serif numbers, no cards.
+         TODO: replace every [XX] placeholder with a real, sourced figure -->
     <section class="section" id="problem" aria-labelledby="problem-title">
       <div class="container">
         <p class="eyebrow">The problem</p>
-        <h2 id="problem-title">A cane finds obstacles. It can't describe the world.</h2>
-        <ul class="stats">
-          <li class="card stat reveal">
-            <p class="stat-num">[XX] million</p>
-            <p>people in India are blind or have low vision. <span class="placeholder-note">[Source]</span></p>
+        <h2 id="problem-title">A cane finds obstacles. It <em>can't describe</em> the world.</h2>
+        <ul class="figures">
+          <li class="figure reveal">
+            <p class="figure-num">[XX]<span> million</span></p>
+            <p class="figure-text">people in India are blind or have low vision. <span class="placeholder-note">[Source]</span></p>
           </li>
-          <li class="card stat reveal">
-            <p class="stat-num">[XX]%</p>
-            <p>of them say they rarely leave home without someone to guide them. <span class="placeholder-note">[Source]</span></p>
+          <li class="figure reveal">
+            <p class="figure-num">[XX]<span>%</span></p>
+            <p class="figure-text">rarely leave home without someone to guide them. <span class="placeholder-note">[Source]</span></p>
           </li>
-          <li class="card stat reveal">
-            <p class="stat-num">[XX]%</p>
-            <p>can't read medicine labels, menus or bus numbers on their own. <span class="placeholder-note">[Source]</span></p>
+          <li class="figure reveal">
+            <p class="figure-num">[XX]<span>%</span></p>
+            <p class="figure-text">can't read medicine labels, menus or bus numbers on their own. <span class="placeholder-note">[Source]</span></p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- ================= 2. MEET RIYA ================= -->
+    <!-- ================= 2. MEET RIYA =================
+         A day in her life: each moment shows before, then with Echo. -->
     <section class="section section-alt" id="riya" aria-labelledby="riya-title">
       <div class="container">
         <p class="eyebrow">Meet Riya</p>
-        <h2 id="riya-title">24, Bengaluru, blind since birth, and ready to go out on her own.</h2>
-        <div class="story">
-          <article class="card story-card reveal">
-            <h3><span aria-hidden="true">🌧️</span> Before Echo Sight</h3>
-            <p>Riya waits at the bus stop and asks strangers which bus has arrived. At the café she orders "whatever's popular" because she can't read the menu. On her evening walk she hears birds and laughter, but nobody tells her the sky is turning pink.</p>
-          </article>
-          <article class="card story-card story-after reveal">
-            <h3><span aria-hidden="true">🌅</span> After Echo Sight</h3>
-            <p>"Hey Echo." <em>Bus 335E is arriving.</em> She boards on her own. At the café, Echo reads her the menu and she picks the masala dosa. On her walk she asks what it looks like and hears about orange light behind the trees and yellow flowers along the path.</p>
-          </article>
-        </div>
-        <p class="positioning reveal">Your cane keeps you safe. <strong>Echo tells you where you are.</strong></p>
+        <h2 id="riya-title">24, Bengaluru, blind since birth. <em>Ready to go out on her own.</em></h2>
+        <ol class="day">
+          <li class="moment reveal">
+            <p class="moment-time"><time datetime="08:40">8:40 am</time> · Bus stop</p>
+            <div class="moment-body">
+              <p class="before"><span class="tag">Before</span> She asks strangers which bus has arrived, and hopes they're right.</p>
+              <p class="after"><span class="tag tag-echo"><span class="wave" data-bars="5" aria-hidden="true"></span>With Echo</span> "Bus 335E is arriving." She boards on her own.</p>
+            </div>
+          </li>
+          <li class="moment reveal">
+            <p class="moment-time"><time datetime="13:15">1:15 pm</time> · Café</p>
+            <div class="moment-body">
+              <p class="before"><span class="tag">Before</span> She orders "whatever's popular" because she can't read the menu.</p>
+              <p class="after"><span class="tag tag-echo"><span class="wave" data-bars="5" aria-hidden="true"></span>With Echo</span> Echo reads her the menu. She picks the masala dosa.</p>
+            </div>
+          </li>
+          <li class="moment reveal">
+            <p class="moment-time"><time datetime="18:30">6:30 pm</time> · Evening walk</p>
+            <div class="moment-body">
+              <p class="before"><span class="tag">Before</span> She hears birds and laughter, but nobody tells her the sky is changing colour.</p>
+              <p class="after"><span class="tag tag-echo"><span class="wave" data-bars="5" aria-hidden="true"></span>With Echo</span> "The sky is turning orange behind the trees."</p>
+            </div>
+          </li>
+        </ol>
+        <p class="positioning reveal">Your cane keeps you safe.<br><em>Echo tells you where you are.</em></p>
       </div>
     </section>
 
@@ -184,62 +199,95 @@
       </div>
     </section>
 
-    <!-- ================= 4. HOW IT WORKS ================= -->
-    <section class="section section-alt" id="how" aria-labelledby="how-title">
+    <!-- ================= 4. HOW IT WORKS =================
+         Three steps joined by a line; each has a line icon. -->
+    <section class="section" id="how" aria-labelledby="how-title">
       <div class="container">
         <p class="eyebrow">How it works</p>
-        <h2 id="how-title">Three seconds from question to answer.</h2>
-        <ol class="steps">
-          <li class="card step reveal">
-            <span class="step-num" aria-hidden="true">1</span>
-            <div><h3>Say "Hey Echo"</h3><p>Noise-cancelling microphones hear you, even on a busy street.</p></div>
+        <h2 id="how-title">From question to answer, <em>hands-free.</em></h2>
+        <ol class="flow">
+          <li class="flow-step reveal">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            </span>
+            <h3><span class="flow-num">1</span> Say "Hey Echo"</h3>
+            <p>Noise-cancelling microphones hear you, even on a busy street.</p>
           </li>
-          <li class="card step reveal">
-            <span class="step-num" aria-hidden="true">2</span>
-            <div><h3>The glasses take a photo</h3><p>A single snapshot of what's in front of you. No live video.</p></div>
+          <li class="flow-step reveal">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            </span>
+            <h3><span class="flow-num">2</span> The glasses take a photo</h3>
+            <p>A single snapshot of what's in front of you. No live video.</p>
           </li>
-          <li class="card step reveal">
-            <span class="step-num" aria-hidden="true">3</span>
-            <div><h3>AI speaks the answer</h3><p>You hear it through open-ear speakers, and Echo can trigger actions on your phone.</p></div>
+          <li class="flow-step reveal">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+            </span>
+            <h3><span class="flow-num">3</span> AI speaks the answer</h3>
+            <p>Through open-ear speakers. Echo can also trigger actions on your phone.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ================= 5. USER QUOTES ================= -->
-    <!-- TODO: replace with real quotes from user research (with consent) -->
-    <section class="section" id="voices" aria-labelledby="voices-title">
+    <!-- ================= 5. USER QUOTES =================
+         Large pull quotes.
+         TODO: replace with real quotes from user research (with consent) -->
+    <section class="section section-alt" id="voices" aria-labelledby="voices-title">
       <div class="container">
         <p class="eyebrow">Early feedback</p>
-        <h2 id="voices-title">What blind users told us</h2>
+        <h2 id="voices-title">What blind users <em>told us</em></h2>
         <div class="quotes">
-          <figure class="card quote reveal">
-            <blockquote><p>"[Quote from user research]"</p></blockquote>
+          <figure class="quote reveal">
+            <blockquote><p>[Quote from user research]</p></blockquote>
             <figcaption>[Name], [Age]</figcaption>
           </figure>
-          <figure class="card quote reveal">
-            <blockquote><p>"[Quote from user research]"</p></blockquote>
+          <figure class="quote reveal">
+            <blockquote><p>[Quote from user research]</p></blockquote>
             <figcaption>[Name], [Age]</figcaption>
           </figure>
-          <figure class="card quote reveal">
-            <blockquote><p>"[Quote from user research]"</p></blockquote>
+          <figure class="quote reveal">
+            <blockquote><p>[Quote from user research]</p></blockquote>
             <figcaption>[Name], [Age]</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- ================= 6. OPEN-EAR AUDIO ================= -->
+    <!-- ================= 6. OPEN-EAR AUDIO =================
+         Text + a diagram of sound reaching the listener from all sides. -->
     <section class="section section-dark" id="open-ear" aria-labelledby="open-ear-title">
-      <div class="container">
-        <p class="eyebrow">Open-ear audio</p>
-        <h2 id="open-ear-title">Hear Echo without losing the street.</h2>
-        <p class="reveal">Your ears are how you stay safe. Headphones block out the scooter behind you, the auto horn and the friend calling your name. Echo's open-ear speakers sit just outside your ears, so you hear Echo's voice <strong>and</strong> the traffic and people around you, all at once.</p>
-        <ul class="checklist reveal">
-          <li>Nothing goes inside your ears</li>
-          <li>You still hear traffic, crossings and people</li>
-          <li>Comfortable for all-day wear</li>
-        </ul>
+      <div class="container open-ear">
+        <div class="open-ear-text">
+          <p class="eyebrow">Open-ear audio</p>
+          <h2 id="open-ear-title">Hear Echo <em>without losing the street.</em></h2>
+          <p class="reveal">Your ears are how you stay safe. Headphones block out the scooter behind you, the auto horn and the friend calling your name. Echo's speakers sit just outside your ears, so you hear Echo <strong>and</strong> the world around you, at the same time.</p>
+          <ul class="checklist reveal">
+            <li>Nothing goes inside your ears</li>
+            <li>You still hear traffic, crossings and people</li>
+            <li>Comfortable for all-day wear</li>
+          </ul>
+        </div>
+
+        <!-- Decorative diagram; the paragraph above says the same thing -->
+        <svg class="ear-diagram reveal" viewBox="0 0 320 260" aria-hidden="true">
+          <!-- sound from the street (left) and people (right) -->
+          <g class="arcs-world">
+            <path d="M70 90a60 60 0 0 0 0 80"/><path d="M48 72a88 88 0 0 0 0 116"/><path d="M26 54a116 116 0 0 0 0 152"/>
+            <path d="M250 90a60 60 0 0 1 0 80"/><path d="M272 72a88 88 0 0 1 0 116"/><path d="M294 54a116 116 0 0 1 0 152"/>
+          </g>
+          <!-- head and glasses -->
+          <circle class="head" cx="160" cy="130" r="56"/>
+          <path class="glasses" d="M118 122h84M126 122a12 10 0 0 0 24 0M170 122a12 10 0 0 0 24 0"/>
+          <!-- Echo's voice, close to the ear -->
+          <g class="arcs-echo">
+            <path d="M212 108a26 26 0 0 1 0 30"/><path d="M222 100a40 40 0 0 1 0 46"/>
+          </g>
+          <text x="38" y="240" class="lbl">Traffic</text>
+          <text x="236" y="240" class="lbl">People</text>
+          <text x="214" y="86" class="lbl lbl-echo">Echo</text>
+        </svg>
       </div>
     </section>
 
@@ -277,7 +325,8 @@
     <!-- ================= 8. FINAL CTA ================= -->
     <section class="section section-dark cta" id="buy" aria-labelledby="cta-title">
       <div class="container">
-        <h2 id="cta-title">Go out on your own. Hear everything.</h2>
+        <span class="wave wave-xl" data-bars="31" aria-hidden="true"></span>
+        <h2 id="cta-title">Go out on your own. <em>Hear everything.</em></h2>
         <p class="price price-center">
           <span class="price-now">₹14,999</span>
           <s class="price-was"><span class="sr-only">Original price </span>₹19,999</s>
@@ -289,7 +338,7 @@
   </main>
 
   <footer class="site-footer">
-    <p><strong>Echo Sight</strong> for Dash Echo smart glasses</p>
+    <p class="footer-brand"><span class="wave wave-brand" data-bars="5" aria-hidden="true"></span> <strong>Echo Sight</strong> for Dash Echo smart glasses</p>
     <p class="footer-note">Demo page, no real payments.</p>
   </footer>
 
@@ -308,6 +357,7 @@
     <button class="modal-close" type="button" id="modal-close" aria-label="Close">×</button>
 
     <div id="modal-form-view">
+      <span class="wave modal-wave" data-bars="9" aria-hidden="true"></span>
       <h2 id="modal-title">Thanks Riya-to-be!</h2>
       <p id="modal-desc">Echo Sight is in early access. Leave your email and we'll reach out.</p>
       <form id="early-access-form" novalidate>
