@@ -85,6 +85,29 @@
     <button class="btn btn-primary btn-buy js-buy" type="button">Buy Now · ₹14,999</button>
   </div>
 
+  <!-- ================= Buy Now modal (demo only: stores and sends nothing) ================= -->
+  <dialog class="modal" id="buy-modal" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <button class="modal-close" type="button" id="modal-close" aria-label="Close">×</button>
+
+    <div id="modal-form-view">
+      <h2 id="modal-title">Thanks Riya-to-be!</h2>
+      <p id="modal-desc">Echo Sight is in early access. Leave your email and we'll reach out.</p>
+      <form id="early-access-form" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required
+               aria-describedby="email-error">
+        <p class="form-error" id="email-error" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Join early access</button>
+      </form>
+    </div>
+
+    <div id="modal-success-view" hidden>
+      <h2 tabindex="-1" id="modal-success-title">You're on the list 🎉</h2>
+      <p>Thank you! We'll be in touch soon. (This is a demo, so your email was not stored or sent.)</p>
+      <button class="btn btn-primary btn-block" type="button" id="modal-done">Done</button>
+    </div>
+  </dialog>
+
   <script src="script.js" defer></script>
 </body>
 </html>

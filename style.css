@@ -166,3 +166,32 @@ p { margin: 0 0 1em; }
   .carousel-viewport { max-height: 36svh; }
   .hero-sub { font-size: 1rem; }
 }
+
+/* ---------- Carousel: hover state ---------- */
+.carousel-btn:hover { background: rgba(11, 29, 58, .9); }
+.carousel-viewport { touch-action: pan-y; } /* allow vertical page scroll, we handle horizontal swipe */
+
+/* ---------- Buy Now modal ---------- */
+.modal {
+  width: min(92vw, 420px); padding: 32px 24px 24px; border: 0;
+  border-radius: var(--radius); background: var(--white); color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.modal::backdrop { background: rgba(11, 29, 58, .7); }
+.modal h2 { font-size: 1.5rem; color: var(--navy); padding-right: 40px; }
+.modal-close {
+  position: absolute; top: 8px; right: 8px; width: 48px; height: 48px;
+  border: 0; background: none; font-size: 2rem; line-height: 1; color: var(--ink);
+  cursor: pointer; border-radius: 50%;
+}
+.modal-close:hover { background: var(--offwhite); }
+.modal label { display: block; font-weight: 600; margin-bottom: 6px; }
+.modal input {
+  width: 100%; min-height: 52px; padding: 12px 14px; font: inherit;
+  border: 2px solid #8A94A6; border-radius: var(--radius-sm); color: var(--ink);
+}
+.modal input:focus-visible { border-color: var(--amber-dark); }
+.modal input[aria-invalid="true"] { border-color: #B42318; }
+.form-error { color: #B42318; font-size: .9375rem; min-height: 1.5em; margin: 6px 0 10px; }
+.btn-block { width: 100%; }
+body.modal-open { overflow: hidden; }
