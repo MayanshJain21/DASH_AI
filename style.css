@@ -195,3 +195,112 @@ p { margin: 0 0 1em; }
 .form-error { color: #B42318; font-size: .9375rem; min-height: 1.5em; margin: 6px 0 10px; }
 .btn-block { width: 100%; }
 body.modal-open { overflow: hidden; }
+
+/* =========================================================
+   Below-the-fold sections
+   ========================================================= */
+.section { padding: 64px 0; background: var(--offwhite); }
+.section-alt { background: #F1ECE3; }
+.section-dark { background: var(--navy); color: var(--on-navy); }
+.container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+.section h2 { font-size: clamp(1.5rem, 6vw, 2.125rem); font-weight: 800; letter-spacing: -.02em; color: var(--navy); max-width: 22ch; }
+.section-dark h2 { color: var(--on-navy); }
+.section h3 { font-size: 1.1875rem; color: var(--navy); }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: .08em; font-size: .875rem; font-weight: 700;
+  color: #9A4A00; /* darker amber: AA on off-white */
+  margin-bottom: .5em;
+}
+.section-dark .eyebrow { color: var(--amber); }
+
+/* Generic card */
+.card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+
+/* Responsive grids: 1 column on phones, 3 on desktop */
+.stats, .modes, .quotes, .steps, .story {
+  list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 16px;
+}
+@media (min-width: 760px) {
+  .stats, .modes, .quotes, .steps { grid-template-columns: repeat(3, 1fr); }
+  .story { grid-template-columns: 1fr 1fr; }
+}
+
+/* 1. Problem stats */
+.stat-num { font-size: 2.25rem; font-weight: 800; color: var(--navy); margin-bottom: .2em; letter-spacing: -.02em; }
+.stat p:last-child { margin: 0; color: var(--muted); }
+.placeholder-note { color: #9A4A00; font-weight: 600; }
+
+/* 2. Riya story */
+.story-card p { margin: 0; }
+.story-after { border: 2px solid var(--amber); }
+.positioning { margin: 32px 0 0; font-size: 1.25rem; text-align: center; color: var(--navy); }
+
+/* 3. Modes */
+.mode { display: flex; flex-direction: column; }
+.mode-icon {
+  width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+  font-size: 1.75rem; background: #FFF1E3; margin-bottom: 14px;
+}
+.mode-desc { color: var(--muted); }
+.bubble { position: relative; padding: 12px 16px; border-radius: 16px; margin-bottom: 12px; }
+.bubble-user { background: var(--navy); color: var(--on-navy); border-bottom-right-radius: 4px; align-self: flex-end; max-width: 90%; }
+.bubble-echo { background: #FFF1E3; color: var(--ink); border-bottom-left-radius: 4px; max-width: 95%; }
+.btn-ghost {
+  margin-top: auto; align-self: flex-start; background: transparent;
+  color: var(--navy); border: 2px solid var(--navy);
+}
+.btn-ghost:hover { background: var(--navy); color: var(--white); }
+.btn-ghost[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+
+/* 4. Steps */
+.steps { counter-reset: none; }
+.step { display: flex; gap: 16px; align-items: flex-start; }
+.step h3 { margin-bottom: .3em; }
+.step p { margin: 0; color: var(--muted); }
+.step-num {
+  flex: 0 0 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--amber); color: var(--navy); font-weight: 800; font-size: 1.125rem;
+}
+
+/* 5. Quotes */
+.quote { margin: 0; }
+.quote blockquote { margin: 0 0 12px; font-size: 1.0625rem; font-style: italic; }
+.quote blockquote p { margin: 0; }
+.quote figcaption { font-weight: 600; color: var(--muted); }
+
+/* 6. Open-ear */
+.section-dark p { color: var(--on-navy-muted); max-width: 60ch; }
+.section-dark strong { color: var(--on-navy); }
+.checklist { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+.checklist li { padding-left: 32px; position: relative; }
+.checklist li::before { content: "✓"; position: absolute; left: 0; color: var(--amber); font-weight: 800; }
+
+/* 7. FAQ */
+.faq { margin-top: 24px; display: grid; gap: 12px; max-width: 720px; }
+.faq-item { background: var(--white); border-radius: var(--radius-sm); box-shadow: var(--shadow); }
+.faq-item h3 { margin: 0; font-size: 1.0625rem; }
+.faq-q {
+  width: 100%; min-height: 56px; padding: 14px 52px 14px 20px; text-align: left;
+  font: inherit; font-weight: 600; color: var(--navy); background: none; border: 0;
+  cursor: pointer; position: relative; border-radius: var(--radius-sm);
+}
+.faq-q::after {
+  content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  font-size: 1.5rem; color: #9A4A00; transition: transform .2s ease;
+}
+.faq-q[aria-expanded="true"]::after { transform: translateY(-50%) rotate(45deg); }
+.faq-a { padding: 0 20px 16px; }
+.faq-a p { margin: 0; }
+
+/* 8. Final CTA */
+.cta { text-align: center; }
+.cta h2 { margin-left: auto; margin-right: auto; }
+.price-center { justify-content: center; margin: 12px 0 24px; }
+.btn-large { min-height: 60px; padding: 16px 48px; font-size: 1.1875rem; }
+.cta-note { margin: 16px auto 0; color: var(--amber) !important; font-weight: 600; }
+
+/* 9. Footer */
+.site-footer { background: #07142A; color: var(--on-navy-muted); text-align: center; padding: 32px 20px; }
+.site-footer p { margin: 0 0 4px; }
+.site-footer strong { color: var(--on-navy); }
+.footer-note { font-size: .9375rem; }
